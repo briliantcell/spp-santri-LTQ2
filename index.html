@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SPPTrack - Pencatat SPP Bulanan</title>
+    <meta name="description" content="Aplikasi pencatat uang SPP bulanan siswa">
+    <meta name="theme-color" content="#3498db">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="SPPTrack">
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <!-- ICON SVG (topi wisuda + koin) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIyIiBmaWxsPSIjMzQ5OGRiIi8+PHBhdGggZD0iTTUwIDIyIEw3OCAzNiBMNTAgNTAgTDIyIDM2IFoiIGZpbGw9IiNmZmZmZmYiLz48cGF0aCBkPSJNMzAgNDQgTDMwIDYwIEMzMCA2MCAzOCA2OCA1MCA2OCBDNjIgNjggNzAgNjAgNzAgNjAgTDcwIDQ0IEw1MCA1MyBMMzAgNDQgWiIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC44NSIvPjxjaXJjbGUgY3g9Ijc4IiBjeT0iNDAiIHI9IjQiIGZpbGw9IiNmZmQ3MDAiLz48cGF0aCBkPSJNNzggNDAgTDc4IDU4IiBzdHJva2U9IiNmZmQ3MDAiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+">
+    <link rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIyIiBmaWxsPSIjMzQ5OGRiIi8+PHBhdGggZD0iTTUwIDIyIEw3OCAzNiBMNTAgNTAgTDIyIDM2IFoiIGZpbGw9IiNmZmZmZmYiLz48cGF0aCBkPSJNMzAgNDQgTDMwIDYwIEMzMCA2MCAzOCA2OCA1MCA2OCBDNjIgNjggNzAgNjAgNzAgNjAgTDcwIDQ0IEw1MCA1MyBMMzAgNDQgWiIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC44NSIvPjxjaXJjbGUgY3g9Ijc4IiBjeT0iNDAiIHI9IjQiIGZpbGw9IiNmZmQ3MDAiLz48cGF0aCBkPSJNNzggNDAgTDc4IDU4IiBzdHJva2U9IiNmZmQ3MDAiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <link href="https://fonts.googleapis.com/css?family=Poppins:400,500,600,700&display=swap" rel="stylesheet"/>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="manifest" id="manifest-link">
+
+    <style>
+        :root {
+            --bg: #dde1e7; --bg-alt: #e4e7ec; --text: #595959; --text-light: #7a7a7a;
+            --text-strong: #444; --accent: #3498db; --accent-dark: #2980b9; --success: #27ae60;
+            --danger: #e74c3c; --warning: #f39c12; --shadow-light: #ffffff73; --shadow-dark: #babecC;
+            --radius: 10px; --radius-sm: 8px; --radius-lg: 25px;
+            --safe-area-top: env(safe-area-inset-top); --safe-area-bottom: env(safe-area-inset-bottom);
+        }
+        [data-theme="dark"] {
+            --bg: #2b2e35; --bg-alt: #31353d; --text: #c4c8ce; --text-light: #8b9099;
+            --text-strong: #e8ebef; --accent: #5dade2; --accent-dark: #3498db; --success: #2ecc71;
+            --danger: #ff6b5a; --warning: #f5b041; --shadow-light: #3a3f48; --shadow-dark: #1f2128;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; -webkit-tap-highlight-color: transparent; }
+        html, body { width: 100%; height: 100%; }
+        body {
+            background: var(--bg); color: var(--text); line-height: 1.6;
+            min-height: 100vh; transition: background 0.3s ease, color 0.3s ease;
+            padding-top: var(--safe-area-top); padding-bottom: var(--safe-area-bottom);
+        }
+
+        .install-prompt {
+            background: var(--bg); color: var(--text); padding: 15px 20px;
+            display: none; position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            padding-top: calc(15px + var(--safe-area-top));
+            font-size: 14px; font-weight: 500;
+            align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;
+            border-bottom: 2px solid var(--accent); animation: slideDown 0.35s ease;
+        }
+        .install-prompt.show { display: flex; }
+        .install-prompt .install-text { display: flex; align-items: center; gap: 8px; }
+        .install-prompt .install-text i { color: var(--accent); font-size: 18px; }
+        .install-btn {
+            background: var(--accent); color: #fff; border: none; padding: 8px 16px;
+            border-radius: 20px; margin-left: 6px; cursor: pointer; font-weight: 600;
+            font-size: 13px; font-family: 'Poppins', sans-serif;
+            box-shadow: 2px 2px 5px var(--shadow-dark), -2px -2px 5px var(--shadow-light);
+            transition: transform .15s ease;
+        }
+        .install-btn:active { transform: scale(0.95); }
+        .install-btn.close-btn { background: transparent; color: var(--text-light); box-shadow: none; padding: 8px 10px; font-size: 15px; margin-left: 0; }
+        .install-btn.close-btn:hover { color: var(--danger); }
+        @keyframes slideDown { from { transform: translateY(-100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        #splash-screen {
+            position: fixed; inset: 0; background: var(--bg);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            z-index: 9999; transition: opacity 0.5s ease;
+            padding: var(--safe-area-top) 20px var(--safe-area-bottom);
+        }
+        .splash-logo {
+            width: 120px; height: 120px; background: var(--bg); border-radius: 30px;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 25px; font-size: 44px; color: var(--accent);
+            box-shadow: -6px -6px 14px var(--shadow-light), 6px 6px 14px var(--shadow-dark);
+            animation: floatLogo 3s ease-in-out infinite;
+        }
+        @keyframes floatLogo { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+        .splash-title { color: var(--text-strong); font-size: 2.2rem; font-weight: 700; margin-bottom: 8px; letter-spacing: 0.5px; }
+        .splash-subtitle { color: var(--text-light); font-size: 1rem; margin-bottom: 8px; text-align: center; }
+        .splash-lembaga { color: var(--accent); font-size: 1.1rem; font-weight: 600; margin-bottom: 40px; text-align: center; }
+        .splash-footer { position: absolute; bottom: 30px; left: 0; right: 0; text-align: center; color: var(--text-light); font-size: 0.85rem; line-height: 1.6; padding: 0 20px; }
+        .splash-footer p { margin-bottom: 4px; }
+        .splash-footer .version { font-weight: 600; color: var(--text); }
+        .splash-footer .copyright { font-size: 0.75rem; opacity: 0.8; }
+
+        #login-screen { min-height: 100vh; display: none; flex-direction: column; justify-content: center; align-items: center; padding: 20px; background: var(--bg); }
+        .login-container {
+            width: 100%; max-width: 360px; background: var(--bg); border-radius: var(--radius);
+            box-shadow: -3px -3px 7px var(--shadow-light), 2px 2px 5px var(--shadow-dark);
+            padding: 40px 30px; animation: fadeScale .5s ease;
+        }
+        @keyframes fadeScale { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+        .app-header { text-align: center; margin-bottom: 30px; }
+        .app-icon {
+            width: 80px; height: 80px; background: var(--bg); border-radius: 22px;
+            margin: 0 auto 18px; display: flex; align-items: center; justify-content: center;
+            color: var(--accent); font-size: 32px;
+            box-shadow: -4px -4px 9px var(--shadow-light), 4px 4px 9px var(--shadow-dark);
+        }
+        .app-title { font-size: 1.9rem; font-weight: 700; color: var(--text-strong); margin-bottom: 5px; }
+        .app-subtitle { color: var(--text-light); font-size: 0.9rem; }
+        .app-lembaga { color: var(--accent); font-size: 0.85rem; font-weight: 600; margin-top: 5px; }
+
+        .field { position: relative; height: 50px; width: 100%; margin-bottom: 22px; display: flex; }
+        .field input {
+            height: 100%; width: 100%; padding: 0 50px 0 45px; outline: none; border: none;
+            font-size: 16px; background: var(--bg); color: var(--text); border-radius: var(--radius-lg);
+            box-shadow: inset 2px 2px 5px var(--shadow-dark), inset -5px -5px 10px var(--shadow-light);
+        }
+        .field input:focus { box-shadow: inset 1px 1px 2px var(--shadow-dark), inset -1px -1px 2px var(--shadow-light); }
+        .field input::placeholder { color: var(--text-light); opacity: 0.7; }
+        .field .field-icon { position: absolute; left: 0; width: 45px; height: 50px; display: flex; align-items: center; justify-content: center; color: var(--text-light); font-size: 15px; pointer-events: none; }
+        .toggle-password { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-light); cursor: pointer; font-size: 16px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 50%; transition: color .2s ease; }
+        .toggle-password:hover { color: var(--accent); }
+
+        .btn-neu {
+            width: 100%; height: 50px; font-size: 16px; font-weight: 600;
+            background: var(--bg); border-radius: var(--radius-lg); border: none; outline: none;
+            cursor: pointer; color: var(--text);
+            box-shadow: 2px 2px 5px var(--shadow-dark), -5px -5px 10px var(--shadow-light);
+            transition: all .2s ease;
+        }
+        .btn-neu:hover { color: var(--accent); }
+        .btn-neu:active, .btn-neu:focus { color: var(--accent); box-shadow: inset 2px 2px 5px var(--shadow-dark), inset -5px -5px 10px var(--shadow-light); }
+        .error-message { color: var(--danger); text-align: center; margin-top: 12px; font-size: 13px; font-weight: 500; display: none; }
+
+        #main-app { display: none; min-height: 100vh; background: var(--bg); position: relative; padding-bottom: 60px; }
+        .main-header {
+            background: var(--bg); padding: 15px 20px; display: flex; justify-content: space-between; align-items: center;
+            position: sticky; top: 0; z-index: 100; padding-top: calc(15px + var(--safe-area-top));
+            box-shadow: 0 4px 8px rgba(0,0,0,0.04);
+        }
+        .header-title { display: flex; align-items: center; gap: 12px; }
+        .header-icon { width: 42px; height: 42px; background: var(--bg); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 18px; box-shadow: 3px 3px 6px var(--shadow-dark), -3px -3px 6px var(--shadow-light); }
+        .header-title h2 { font-size: 1.2rem; font-weight: 600; color: var(--text-strong); }
+        .header-actions { display: flex; gap: 12px; align-items: center; }
+
+        .toggle-switch { position: relative; display: inline-block; width: 54px; height: 28px; flex-shrink: 0; cursor: pointer; }
+        .toggle-switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+        .toggle-slider { position: absolute; inset: 0; background: var(--bg); transition: all .3s ease; border-radius: 34px; box-shadow: inset 2px 2px 5px var(--shadow-dark), inset -2px -2px 5px var(--shadow-light); }
+        .toggle-slider:before { position: absolute; content: ""; height: 22px; width: 22px; left: 3px; bottom: 3px; background: var(--bg); transition: all .3s ease; border-radius: 50%; box-shadow: 2px 2px 4px var(--shadow-dark), -1px -1px 3px var(--shadow-light); }
+        .toggle-slider:after { content: "\f186"; font-family: "Font Awesome 6 Free"; font-weight: 900; position: absolute; right: 7px; top: 50%; transform: translateY(-50%); font-size: 11px; color: var(--text-light); }
+        .toggle-switch input:checked + .toggle-slider:before { transform: translateX(26px); background: var(--accent); }
+        .toggle-switch input:checked + .toggle-slider:after { content: "\f185"; right: auto; left: 7px; color: var(--warning); }
+
+        .icon-btn { background: var(--bg); border: none; font-size: 16px; color: var(--text); cursor: pointer; width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; box-shadow: 3px 3px 6px var(--shadow-dark), -3px -3px 6px var(--shadow-light); transition: all .2s ease; }
+        .icon-btn:hover { color: var(--danger); }
+        .icon-btn:active { box-shadow: inset 2px 2px 4px var(--shadow-dark), inset -2px -2px 4px var(--shadow-light); }
+
+        .nav-tabs { display: flex; gap: 15px; padding: 20px; background: var(--bg); position: sticky; top: 72px; z-index: 99; }
+        .nav-tab {
+            flex: 1; padding: 14px 12px; text-align: center; background: var(--bg);
+            border: none; border-radius: var(--radius); font-size: 13px; font-weight: 500;
+            color: var(--text-light); cursor: pointer; transition: all .2s ease;
+            box-shadow: 2px 2px 5px var(--shadow-dark), -2px -2px 5px var(--shadow-light);
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+        }
+        .nav-tab.active { color: var(--accent); box-shadow: inset 2px 2px 5px var(--shadow-dark), inset -2px -2px 5px var(--shadow-light); }
+
+        .app-content { padding: 10px 20px 20px; max-width: 1200px; margin: 0 auto; width: 100%; }
+        .page-section { display: none; animation: fadeIn .3s ease; }
+        .page-section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .app-footer { position: fixed; bottom: 0; left: 0; right: 0; background: var(--bg); border-top: 1px solid var(--shadow-light); padding: 12px 20px; text-align: center; color: var(--text-light); font-size: 0.8rem; z-index: 99; padding-bottom: calc(12px + var(--safe-area-bottom)); box-shadow: 0 -4px 8px rgba(0,0,0,0.04); }
+
+        .balance-card { background: var(--bg); padding: 28px 25px; border-radius: var(--radius); margin: 10px 0 20px; box-shadow: -3px -3px 7px var(--shadow-light), 2px 2px 5px var(--shadow-dark); }
+        .balance-label { font-size: 0.85rem; color: var(--text-light); margin-bottom: 8px; font-weight: 500; letter-spacing: 0.5px; }
+        .balance-amount { font-size: 2rem; font-weight: 700; color: var(--accent); margin-bottom: 14px; word-break: break-word; }
+        .balance-details { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-light); flex-wrap: wrap; gap: 10px; }
+        .balance-details span { display: flex; align-items: center; gap: 5px; }
+        .balance-details b { color: var(--text); }
+
+        .section-title { font-size: 1.05rem; font-weight: 600; margin: 25px 0 15px; color: var(--text-strong); display: flex; align-items: center; gap: 8px; }
+        .section-title i { color: var(--accent); font-size: 0.95rem; }
+
+        .transaction-form, .filter-section, .chart-container { background: var(--bg); padding: 22px 20px; border-radius: var(--radius); box-shadow: -3px -3px 7px var(--shadow-light), 2px 2px 5px var(--shadow-dark); margin-bottom: 20px; }
+        .form-grid, .filter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 16px; }
+
+        .form-input, .filter-select { padding: 13px 18px; border: none; border-radius: var(--radius-lg); font-size: 15px; background: var(--bg); color: var(--text); width: 100%; outline: none; box-shadow: inset 2px 2px 5px var(--shadow-dark), inset -5px -5px 10px var(--shadow-light); -webkit-appearance: none; }
+        .form-input:focus, .filter-select:focus { box-shadow: inset 1px 1px 2px var(--shadow-dark), inset -1px -1px 2px var(--shadow-light); }
+        .form-input::placeholder { color: var(--text-light); opacity: 0.75; }
+
+        .filter-label { font-weight: 500; margin-bottom: 6px; color: var(--text); display: block; font-size: 0.85rem; padding-left: 5px; }
+        .form-buttons, .filter-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+        .filter-buttons { justify-content: flex-end; }
+
+        .btn { padding: 13px 20px; border: none; border-radius: var(--radius-lg); cursor: pointer; font-size: 13px; font-weight: 600; transition: all .2s ease; display: flex; align-items: center; justify-content: center; gap: 6px; flex: 1; min-width: 120px; background: var(--bg); color: var(--text); box-shadow: 2px 2px 5px var(--shadow-dark), -2px -2px 5px var(--shadow-light); }
+        .btn:hover { color: var(--accent); }
+        .btn:active { box-shadow: inset 2px 2px 5px var(--shadow-dark), inset -2px -2px 5px var(--shadow-light); }
+        .btn-primary { color: var(--accent); }
+        .btn-primary:hover { color: var(--accent-dark); }
+        .btn-success { color: var(--success); }
+        .btn-danger { color: var(--danger); }
+        .btn-warning { color: var(--warning); }
+        .btn-secondary { color: var(--text); }
+        .btn-secondary:hover { color: var(--text-strong); }
+
+        .export-section { display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        .export-info { width: 100%; text-align: center; font-size: 0.8rem; color: var(--accent); margin-bottom: 10px; padding: 10px; background: var(--bg); border-radius: var(--radius-sm); box-shadow: inset 2px 2px 4px var(--shadow-dark), inset -2px -2px 4px var(--shadow-light); display: none; }
+        .export-info.show { display: block; }
+
+        .month-group { margin-bottom: 22px; border-radius: var(--radius); overflow: hidden; box-shadow: -3px -3px 7px var(--shadow-light), 2px 2px 5px var(--shadow-dark); }
+        .month-group .month-header { background: var(--bg); color: var(--text-strong); padding: 18px 20px; font-size: 1rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 1px solid var(--shadow-light); }
+        .month-header > span { color: var(--accent); }
+        .month-totals { display: flex; gap: 15px; font-size: 0.78rem; color: var(--text-light); flex-wrap: wrap; }
+        .month-totals span { display: flex; align-items: center; gap: 4px; }
+        .month-totals strong { color: var(--text); font-weight: 600; }
+
+        .transactions-table { width: 100%; display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; background: var(--bg-alt); }
+        .transactions-table table { width: 100%; min-width: 820px; table-layout: auto; border-collapse: collapse; }
+        .transactions-table th, .transactions-table td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--shadow-light); color: var(--text); white-space: nowrap; font-size: 13.5px; }
+        .transactions-table th { background: var(--bg); font-weight: 600; color: var(--text-light); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        .transactions-table tr:last-child td { border-bottom: none; }
+        .transactions-table tr:hover { background: rgba(52,152,219,.05); }
+
+        .transactions-table th.col-tanggal, .transactions-table td.col-tanggal { width: 70px; min-width: 70px; text-align: center; font-weight: 600; color: var(--accent); }
+        .transactions-table th.col-ket, .transactions-table td.col-ket { min-width: 240px; white-space: normal; word-break: break-word; }
+        .transactions-table th.col-angka, .transactions-table td.col-angka { min-width: 170px; width: 170px; text-align: right; }
+        .transactions-table th.col-aksi, .transactions-table td.col-aksi { min-width: 180px; }
+
+        .income-amount { color: var(--success); font-weight: 600; }
+        .expense-amount { color: var(--danger); font-weight: 600; }
+
+        .badge-tunggak { display: inline-flex; align-items: center; gap: 5px; background: rgba(231,76,60,.12); color: var(--danger); font-weight: 600; font-size: 12px; padding: 4px 10px; border-radius: 12px; border: 1px solid rgba(231,76,60,.25); }
+        .badge-lunas { display: inline-flex; align-items: center; gap: 5px; background: rgba(39,174,96,.12); color: var(--success); font-weight: 600; font-size: 12px; padding: 4px 10px; border-radius: 12px; border: 1px solid rgba(39,174,96,.25); }
+
+        .action-buttons { display: flex; gap: 6px; flex-wrap: nowrap; }
+        .action-buttons .btn { padding: 8px 12px; font-size: 11px; min-width: 0; flex: 0 0 auto; }
+
+        .chart-wrapper { position: relative; width: 100%; height: 300px; }
+        .chart-placeholder { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: var(--bg-alt); border-radius: var(--radius-sm); color: var(--text-light); padding: 20px; text-align: center; box-shadow: inset 2px 2px 5px var(--shadow-dark), inset -2px -2px 5px var(--shadow-light); flex-direction: column; gap: 10px; z-index: 2; }
+        .chart-placeholder.hidden { display: none; }
+        .chart-placeholder i { font-size: 2rem; opacity: .5; color: var(--accent); }
+        #finance-chart { position: relative; z-index: 1; width: 100% !important; height: 100% !important; }
+
+        .empty-state { text-align: center; padding: 50px 20px; color: var(--text-light); background: var(--bg); border-radius: var(--radius); box-shadow: -3px -3px 7px var(--shadow-light), 2px 2px 5px var(--shadow-dark); }
+        .empty-state i { font-size: 2.5rem; margin-bottom: 15px; opacity: 0.4; color: var(--accent); display: block; }
+        .empty-state p { font-size: 0.95rem; margin-bottom: 6px; }
+
+        .transactions-table::-webkit-scrollbar { height: 6px; }
+        .transactions-table::-webkit-scrollbar-track { background: transparent; }
+        .transactions-table::-webkit-scrollbar-thumb { background: var(--shadow-dark); border-radius: 3px; }
+
+        .student-summary { background: var(--bg); padding: 22px 20px; border-radius: var(--radius); box-shadow: -3px -3px 7px var(--shadow-light), 2px 2px 5px var(--shadow-dark); margin-bottom: 20px; }
+        .student-summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+        .student-stat { text-align: center; padding: 14px 10px; border-radius: var(--radius-sm); background: var(--bg-alt); box-shadow: inset 2px 2px 5px var(--shadow-dark), inset -2px -2px 5px var(--shadow-light); }
+        .student-stat .stat-value { font-size: 1.4rem; font-weight: 700; color: var(--accent); display: block; }
+        .student-stat .stat-label { font-size: 0.72rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px; display: block; }
+        .student-stat.lunas .stat-value { color: var(--success); }
+        .student-stat.tunggak .stat-value { color: var(--danger); }
+
+        .nominal-hint { font-size: 0.75rem; color: var(--text-light); margin-top: -6px; margin-bottom: 14px; padding-left: 8px; display: flex; align-items: center; gap: 5px; }
+        .nominal-hint i { color: var(--warning); }
+
+        @media (max-width: 768px) {
+            .login-container { padding: 32px 24px; }
+            .app-content { padding: 10px 15px 20px; }
+            .form-grid, .filter-grid { grid-template-columns: 1fr; gap: 12px; }
+            .form-buttons, .filter-buttons { flex-direction: row; justify-content: stretch; }
+            .btn { flex: 1; min-width: 0; padding: 12px 14px; font-size: 12.5px; }
+            .transactions-table table { min-width: 800px; }
+            .transactions-table th, .transactions-table td { padding: 12px 14px; font-size: 13px; }
+            .transactions-table th.col-tanggal, .transactions-table td.col-tanggal { width: 60px; min-width: 60px; }
+            .transactions-table th.col-ket, .transactions-table td.col-ket { min-width: 220px; }
+            .transactions-table th.col-angka, .transactions-table td.col-angka { min-width: 170px; width: 170px; }
+            .transactions-table th.col-aksi, .transactions-table td.col-aksi { min-width: 165px; }
+            .balance-amount { font-size: 1.7rem; }
+            .balance-details { flex-direction: column; gap: 8px; }
+            .export-section { flex-direction: column; align-items: stretch; }
+            .month-header { flex-direction: column; gap: 10px; align-items: flex-start; }
+            .month-totals { flex-direction: column; gap: 6px; width: 100%; }
+            .month-totals span { justify-content: space-between; width: 100%; }
+            .action-buttons { flex-direction: column; gap: 5px; }
+            .action-buttons .btn { padding: 8px 10px; font-size: 11.5px; }
+            .chart-wrapper { height: 240px; }
+            .nav-tab { padding: 12px 10px; font-size: 12px; }
+            .section-title { font-size: 1rem; margin: 20px 0 12px; }
+            .nav-tabs { top: 70px; padding: 15px; gap: 10px; }
+            .header-title h2 { font-size: 1.05rem; }
+            .student-summary-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 480px) {
+            .splash-title { font-size: 1.8rem; }
+            .splash-logo { width: 100px; height: 100px; font-size: 36px; border-radius: 24px; }
+            .app-title { font-size: 1.5rem; }
+            .app-icon { width: 70px; height: 70px; font-size: 26px; }
+            .balance-card { padding: 22px 20px; }
+            .balance-amount { font-size: 1.6rem; }
+            .transaction-form, .filter-section, .chart-container { padding: 18px 16px; }
+            .form-input, .filter-select { padding: 12px 16px; font-size: 14px; }
+            .btn { padding: 11px 14px; font-size: 12px; }
+            .chart-wrapper { height: 200px; }
+            .main-header { padding: 12px 15px; }
+            .icon-btn { width: 38px; height: 38px; font-size: 14px; }
+            .nav-tab { padding: 11px 8px; font-size: 11.5px; gap: 4px; }
+            .app-footer { font-size: 0.72rem; padding: 10px 15px; }
+            .transactions-table th.col-angka, .transactions-table td.col-angka { min-width: 160px; width: 160px; }
+            .install-prompt { font-size: 12.5px; padding: 12px 14px; }
+        }
+        @media (hover: none) and (pointer: coarse) { .btn:active, .icon-btn:active, .nav-tab:active, .btn-neu:active { transform: scale(0.97); } }
+    </style>
+</head>
+<body>
+
+    <div class="install-prompt" id="install-prompt">
+        <span class="install-text"><i class="fas fa-download"></i> Pasang SPPTrack di perangkat Anda</span>
+        <button class="install-btn" id="install-btn"><i class="fas fa-plus"></i> Pasang</button>
+        <button class="install-btn close-btn" id="close-install-btn" aria-label="Tutup"><i class="fas fa-times"></i></button>
+    </div>
+
+    <div id="splash-screen">
+        <div class="splash-logo"><i class="fas fa-graduation-cap"></i></div>
+        <h1 class="splash-title">SPPTrack</h1>
+        <p class="splash-subtitle">Pencatat SPP Bulanan Siswa</p>
+        <p class="splash-lembaga">KELOLA KEUANGAN SPP</p>
+        <div class="splash-footer">
+            <p class="version">Version 1.0</p>
+            <p>Karya Muhammad Abid – Buatan Indonesia</p>
+            <p class="copyright">© 2027 SPPTrack. All Rights Reserved.</p>
+        </div>
+    </div>
+
+    <div id="login-screen">
+        <div class="login-container">
+            <div class="app-header">
+                <div class="app-icon"><i class="fas fa-graduation-cap"></i></div>
+                <h1 class="app-title">SPPTrack</h1>
+                <p class="app-subtitle">Masukkan kata sandi untuk melanjutkan</p>
+                <p class="app-lembaga">PENCATAT SPP BULANAN</p>
+            </div>
+            <div class="field">
+                <input type="password" id="password-input" placeholder="Masukkan password" required>
+                <span class="field-icon"><i class="fas fa-lock"></i></span>
+                <button type="button" class="toggle-password" id="toggle-password"><i class="fas fa-eye"></i></button>
+            </div>
+            <button class="btn-neu" onclick="checkPassword()">Lanjutkan</button>
+            <div class="error-message" id="password-error"><i class="fas fa-exclamation-circle"></i> Password salah!</div>
+        </div>
+    </div>
+
+    <div id="main-app">
+        <header class="main-header">
+            <div class="header-title">
+                <div class="header-icon"><i class="fas fa-graduation-cap"></i></div>
+                <h2>SPPTrack</h2>
+            </div>
+            <div class="header-actions">
+                <label class="toggle-switch" for="dark-mode-toggle" title="Mode Gelap/Terang">
+                    <input type="checkbox" id="dark-mode-toggle">
+                    <span class="toggle-slider"></span>
+                </label>
+                <button class="icon-btn" onclick="logout()" title="Keluar"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </header>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" data-page="transactions-page"><i class="fas fa-plus-circle"></i> Catat SPP</button>
+            <button class="nav-tab" data-page="history-page"><i class="fas fa-history"></i> Riwayat SPP</button>
+        </div>
+
+        <div class="app-content">
+            <div id="transactions-page" class="page-section active">
+                <div class="balance-card">
+                    <div class="balance-label">TOTAL SPP TERKUMPUL</div>
+                    <div class="balance-amount" id="balance-amount">Rp 0</div>
+                    <div class="balance-details">
+                        <span><i class="fas fa-clock"></i> Update: <b id="last-update">-</b></span>
+                        <span><i class="fas fa-receipt"></i> Total: <b id="total-transactions">0</b> pembayaran</span>
+                    </div>
+                </div>
+
+                <h3 class="section-title"><i class="fas fa-users"></i> Ringkasan Siswa</h3>
+                <div class="student-summary">
+                    <div class="student-summary-grid" id="student-summary-grid">
+                        <div class="student-stat"><span class="stat-value" id="stat-total-siswa">0</span><span class="stat-label">Total Siswa</span></div>
+                        <div class="student-stat lunas"><span class="stat-value" id="stat-lunas">0</span><span class="stat-label">Lunas Bulan Ini</span></div>
+                        <div class="student-stat tunggak"><span class="stat-value" id="stat-tunggak">0</span><span class="stat-label">Belum Bayar</span></div>
+                    </div>
+                </div>
+
+                <h3 class="section-title"><i class="fas fa-plus-circle"></i> Catat Pembayaran SPP</h3>
+                <div class="transaction-form">
+                    <div class="form-grid">
+                        <input type="date" class="form-input" id="transaction-date">
+                        <input type="text" class="form-input" id="student-name" placeholder="Nama Siswa" list="student-list" autocomplete="off">
+                        <datalist id="student-list"></datalist>
+                        <input type="text" class="form-input" id="student-class" placeholder="Kelas (contoh: XI IPA 1)">
+                        <input type="text" class="form-input" id="transaction-income" placeholder="Nominal SPP (Rp) - isi 0 jika nunggak" inputmode="numeric" oninput="formatCurrencyInput(this)">
+                        <input type="text" class="form-input" id="transaction-desc" placeholder="Keterangan (opsional)">
+                    </div>
+                    <div class="nominal-hint"><i class="fas fa-info-circle"></i><span>Isi <b>0</b> jika siswa <b>belum bayar / nunggak</b> bulan ini.</span></div>
+                    <div class="form-buttons">
+                        <button class="btn btn-primary" onclick="addTransaction()"><i class="fas fa-plus"></i> Catat</button>
+                        <button class="btn btn-danger" onclick="addTunggakan()"><i class="fas fa-exclamation-circle"></i> Tandai Nunggak</button>
+                        <button class="btn btn-secondary" onclick="clearForm()"><i class="fas fa-trash"></i> Bersihkan</button>
+                    </div>
+                </div>
+
+                <h3 class="section-title"><i class="fas fa-chart-bar"></i> Grafik Pemasukan SPP</h3>
+                <div class="chart-container">
+                    <div class="chart-wrapper">
+                        <div class="chart-placeholder" id="chart-placeholder"><i class="fas fa-chart-bar"></i><span>Grafik akan ditampilkan di sini</span></div>
+                        <canvas id="finance-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div id="history-page" class="page-section">
+                <h3 class="section-title"><i class="fas fa-filter"></i> Filter Riwayat SPP</h3>
+                <div class="filter-section">
+                    <div class="filter-grid">
+                        <div><label class="filter-label">Nama Siswa</label><select class="filter-select" id="filter-student"><option value="">Semua Siswa</option></select></div>
+                        <div><label class="filter-label">Tahun</label><select class="filter-select" id="filter-year" onchange="updateMonthOptions()"><option value="">Semua Tahun</option></select></div>
+                        <div><label class="filter-label">Bulan</label><select class="filter-select" id="filter-month" onchange="updateDayOptions()"><option value="">Semua Bulan</option></select></div>
+                        <div><label class="filter-label">Tanggal</label><select class="filter-select" id="filter-day"><option value="">Semua Tanggal</option></select></div>
+                    </div>
+                    <div class="filter-buttons">
+                        <button class="btn btn-primary" onclick="applyFilter()"><i class="fas fa-filter"></i> Terapkan</button>
+                        <button class="btn btn-secondary" onclick="resetFilters()"><i class="fas fa-redo"></i> Reset</button>
+                    </div>
+                </div>
+
+                <h3 class="section-title"><i class="fas fa-download"></i> Export Data SPP</h3>
+                <div class="export-section">
+                    <div class="export-info" id="export-info"></div>
+                    <button class="btn btn-success" onclick="exportToExcel()"><i class="fas fa-file-excel"></i> Export Excel</button>
+                    <button class="btn btn-warning" onclick="exportToExcelGrouped()"><i class="fas fa-layer-group"></i> Rekap Bulanan</button>
+                </div>
+
+                <h3 class="section-title"><i class="fas fa-history"></i> Riwayat Pembayaran SPP</h3>
+                <div id="transactions-container"></div>
+            </div>
+        </div>
+
+        <footer class="app-footer">© 2027 SPPTrack — Pencatat SPP Bulanan <i class="fas fa-graduation-cap"></i></footer>
+    </div>
+
+    <script>
+        /* ==================== MANIFEST (DATA URI - VALID UNTUK INSTALL) ==================== */
+        (function createManifest() {
+            const iconSvgBase64 = 'PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIyIiBmaWxsPSIjMzQ5OGRiIi8+PHBhdGggZD0iTTUwIDIyIEw3OCAzNiBMNTAgNTAgTDIyIDM2IFoiIGZpbGw9IiNmZmZmZmYiLz48cGF0aCBkPSJNMzAgNDQgTDMwIDYwIEMzMCA2MCAzOCA2OCA1MCA2OCBDNjIgNjggNzAgNjAgNzAgNjAgTDcwIDQ0IEw1MCA1MyBMMzAgNDQgWiIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC44NSIvPjxjaXJjbGUgY3g9Ijc4IiBjeT0iNDAiIHI9IjQiIGZpbGw9IiNmZmQ3MDAiLz48cGF0aCBkPSJNNzggNDAgTDc4IDU4IiBzdHJva2U9IiNmZmQ3MDAiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+';
+            const iconUri = 'data:image/svg+xml;base64,' + iconSvgBase64;
+
+            // Manifest JSON
+            const manifest = {
+                "name": "SPPTrack - Pencatat SPP Bulanan",
+                "short_name": "SPPTrack",
+                "description": "Aplikasi pencatat uang SPP bulanan siswa",
+                "start_url": "./index.html",
+                "scope": "./",
+                "display": "standalone",
+                "orientation": "portrait",
+                "background_color": "#dde1e7",
+                "theme_color": "#3498db",
+                "lang": "id",
+                "icons": [
+                    { "src": iconUri, "sizes": "192x192", "type": "image/svg+xml", "purpose": "any" },
+                    { "src": iconUri, "sizes": "512x512", "type": "image/svg+xml", "purpose": "any" },
+                    { "src": iconUri, "sizes": "512x512", "type": "image/svg+xml", "purpose": "maskable" }
+                ]
+            };
+
+            // Gunakan data URI, BUKAN blob. Blob URL tidak bisa dipakai untuk start_url install.
+            const manifestStr = JSON.stringify(manifest);
+            const dataUri = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(manifestStr);
+            document.getElementById('manifest-link').setAttribute('href', dataUri);
+        })();
+
+        /* ==================== STORAGE ==================== */
+        const StorageManager = {
+            STORAGE_KEY: 'sppTrackData_v1',
+            save(data) {
+                try {
+                    localStorage.setItem(this.STORAGE_KEY, JSON.stringify({
+                        transactions: data.transactions || [],
+                        settings: data.settings || {},
+                        version: '1.0',
+                        lastSave: new Date().toISOString()
+                    }));
+                    return true;
+                } catch(e) { return false; }
+            },
+            load() {
+                try {
+                    const data = localStorage.getItem(this.STORAGE_KEY);
+                    if (data) {
+                        const parsed = JSON.parse(data);
+                        return { transactions: parsed.transactions || [], settings: parsed.settings || {} };
+                    }
+                } catch(e) {}
+                return { transactions: [], settings: {} };
+            }
+        };
+
+        /* ==================== STATE ==================== */
+        let transactions = [];
+        let appSettings = {};
+        const correctPassword = "free palestina";
+        let financeChart = null;
+        let filteredTransactions = [];
+        let currentFilters = { student: '', year: '', month: '', day: '' };
+        let currentPage = 'transactions-page';
+        let deferredPrompt = null;
+        let isInstallPromptDismissed = false;
+
+        function applyTheme(theme) {
+            if (theme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                document.body.setAttribute('data-theme', 'dark');
+                document.querySelector('meta[name="theme-color"]').setAttribute('content', '#2b2e35');
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+                document.body.removeAttribute('data-theme');
+                document.querySelector('meta[name="theme-color"]').setAttribute('content', '#3498db');
+            }
+            appSettings.theme = theme;
+            const toggle = document.getElementById('dark-mode-toggle');
+            if (toggle) toggle.checked = (theme === 'dark');
+        }
+
+        (function() {
+            try {
+                const saved = localStorage.getItem('sppTrackData_v1');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (parsed.settings && parsed.settings.theme === 'dark') {
+                        document.documentElement.setAttribute('data-theme', 'dark');
+                    }
+                }
+            } catch(e) {}
+        })();
+
+        /* ==================== DOM READY ==================== */
+        document.addEventListener('DOMContentLoaded', function() {
+            const saved = StorageManager.load();
+            transactions = saved.transactions || [];
+            appSettings = saved.settings || {};
+
+            const dateEl = document.getElementById('transaction-date');
+            if (dateEl) dateEl.value = new Date().toISOString().split('T')[0];
+
+            ['student-name', 'student-class', 'transaction-income', 'transaction-desc'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.addEventListener('keypress', e => { if (e.key === 'Enter') addTransaction(); });
+            });
+
+            const togglePassword = document.getElementById('toggle-password');
+            const passwordInput = document.getElementById('password-input');
+            if (togglePassword && passwordInput) {
+                togglePassword.addEventListener('click', function() {
+                    const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                    passwordInput.setAttribute('type', type);
+                    this.innerHTML = type === 'password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+                });
+                passwordInput.addEventListener('keypress', e => { if (e.key === 'Enter') checkPassword(); });
+            }
+
+            const darkToggle = document.getElementById('dark-mode-toggle');
+            if (darkToggle) {
+                darkToggle.checked = (appSettings.theme === 'dark');
+                darkToggle.addEventListener('change', function() {
+                    const newTheme = this.checked ? 'dark' : 'light';
+                    applyTheme(newTheme);
+                    StorageManager.save({ transactions, settings: appSettings });
+                    if (transactions.length > 0) setTimeout(renderChart, 60);
+                    if (currentPage === 'history-page') setTimeout(displayGroupedTransactions, 60);
+                });
+            }
+            applyTheme(appSettings.theme || 'light');
+
+            const installBtn = document.getElementById('install-btn');
+            if (installBtn) {
+                installBtn.addEventListener('click', async () => {
+                    if (deferredPrompt) {
+                        try {
+                            deferredPrompt.prompt();
+                            const { outcome } = await deferredPrompt.userChoice;
+                            if (outcome === 'accepted' || outcome === 'dismissed') hideInstallPrompt(true);
+                        } catch(e) { console.warn(e); }
+                        deferredPrompt = null;
+                    } else {
+                        alert('Untuk memasang aplikasi:\n\n• Android Chrome: buka menu (⋮) → "Install app" / "Tambahkan ke Layar Utama"\n• iOS Safari: tombol Share (kotak panah) → "Add to Home Screen"');
+                    }
+                });
+            }
+            const closeBtn = document.getElementById('close-install-btn');
+            if (closeBtn) closeBtn.addEventListener('click', () => hideInstallPrompt(true));
+        });
+
+        /* ==================== PWA INSTALL LOGIC ==================== */
+        function showInstallPrompt(force) {
+            if (isInstallPromptDismissed && !force) return;
+            const el = document.getElementById('install-prompt');
+            if (!el) return;
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+            if (isStandalone) return;
+            el.classList.add('show');
+        }
+        function hideInstallPrompt(dismissed) {
+            const el = document.getElementById('install-prompt');
+            if (el) el.classList.remove('show');
+            if (dismissed) {
+                isInstallPromptDismissed = true;
+                try { localStorage.setItem('sppTrackInstallDismissed', 'true'); } catch(e){}
+            }
+        }
+        (function(){
+            try {
+                if (localStorage.getItem('sppTrackInstallDismissed') === 'true') isInstallPromptDismissed = true;
+            } catch(e){}
+        })();
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            setTimeout(() => showInstallPrompt(false), 2000);
+        });
+        window.addEventListener('appinstalled', () => { hideInstallPrompt(true); deferredPrompt = null; });
+
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+        window.addEventListener('load', () => {
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+            if (isIOS && !isStandalone && !isInstallPromptDismissed) {
+                setTimeout(() => {
+                    const promptEl = document.getElementById('install-prompt');
+                    if (promptEl) {
+                        promptEl.querySelector('.install-text').innerHTML = '<i class="fas fa-share-square"></i> Tap <b>Share</b> → <b>Add to Home Screen</b>';
+                        promptEl.querySelector('#install-btn').style.display = 'none';
+                        promptEl.classList.add('show');
+                    }
+                }, 4000);
+            }
+            if (!deferredPrompt && !isStandalone && !isInstallPromptDismissed) {
+                setTimeout(() => showInstallPrompt(false), 6000);
+            }
+        });
+
+        /* ==================== SERVICE WORKER (WAJIB UNTUK INSTALL) ==================== */
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                const swCode = `
+                    const CACHE = 'spptrack-v1';
+                    self.addEventListener('install', e => {
+                        self.skipWaiting();
+                    });
+                    self.addEventListener('activate', e => {
+                        e.waitUntil(self.clients.claim());
+                    });
+                    self.addEventListener('fetch', e => {
+                        if (e.request.method !== 'GET') return;
+                        e.respondWith(
+                            caches.match(e.request).then(cached => {
+                                return cached || fetch(e.request).then(resp => {
+                                    const copy = resp.clone();
+                                    caches.open(CACHE).then(c => c.put(e.request, copy)).catch(()=>{});
+                                    return resp;
+                                }).catch(() => cached);
+                            })
+                        );
+                    });
+                `;
+                try {
+                    const blob = new Blob([swCode], { type: 'application/javascript' });
+                    const swUrl = URL.createObjectURL(blob);
+                    navigator.serviceWorker.register(swUrl).catch(err => console.warn('SW register gagal:', err));
+                } catch(e) { console.warn('SW blob gagal:', e); }
+            });
+        }
+
+        /* ==================== SPLASH ==================== */
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const splash = document.getElementById('splash-screen');
+                if (!splash) return;
+                splash.style.opacity = '0';
+                setTimeout(() => {
+                    splash.style.display = 'none';
+                    if (localStorage.getItem('sppTrackLoggedIn')) enterApp();
+                    else showLoginScreen();
+                }, 500);
+            }, 2000);
+        });
+
+        /* ==================== LOGIN ==================== */
+        function showLoginScreen() {
+            document.getElementById('login-screen').style.display = 'flex';
+            document.getElementById('main-app').style.display = 'none';
+            const d = document.getElementById('transaction-date');
+            if (d) d.valueAsDate = new Date();
+            setTimeout(() => {
+                const pwd = document.getElementById('password-input');
+                if (pwd) pwd.focus();
+            }, 100);
+        }
+        function checkPassword() {
+            const pwd = document.getElementById('password-input');
+            const err = document.getElementById('password-error');
+            if (pwd.value === correctPassword) {
+                localStorage.setItem('sppTrackLoggedIn', 'true');
+                enterApp();
+            } else {
+                err.style.display = 'block';
+                pwd.value = '';
+                pwd.focus();
+                setTimeout(() => { err.style.display = 'none'; }, 3000);
+            }
+        }
+        function enterApp() {
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('main-app').style.display = 'block';
+            initializeApp();
+        }
+        function initializeApp() {
+            const d = document.getElementById('transaction-date');
+            if (d) d.value = new Date().toISOString().split('T')[0];
+            updateStudentFilterOptions();
+            updateYearOptions();
+            updateMonthOptions();
+            updateDayOptions();
+            currentFilters.year = new Date().getFullYear().toString();
+            currentFilters.month = (new Date().getMonth() + 1).toString().padStart(2, '0');
+            updateBalance();
+            updateStudentSummary();
+            requestAnimationFrame(() => setTimeout(renderChart, 100));
+            filterTransactions();
+            setupNavigationTabs();
+        }
+
+        /* ==================== UTILITIES ==================== */
+        function formatCurrency(amount) {
+            if (amount === null || amount === undefined) return '-';
+            if (amount === 0) return 'Rp 0';
+            return 'Rp ' + amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        }
+        function formatCurrencyInput(input) {
+            let v = input.value.replace(/[^\d]/g, '');
+            if (v) input.value = parseInt(v).toLocaleString('id-ID');
+            else input.value = '';
+        }
+        function parseCurrency(v) { if (!v) return 0; return parseInt(v.replace(/[^\d]/g, '') || 0); }
+        function formatDayOnly(dateString) { return dateString.substring(8, 10); }
+        function getMonthName(monthNumber) {
+            const m = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+            return m[parseInt(monthNumber) - 1] || monthNumber;
+        }
+        function getMonthFromDate(d) { return d.substring(5, 7); }
+        function getYearFromDate(d) { return d.substring(0, 4); }
+
+        /* ==================== EXPORT DATA ==================== */
+        function getExportData() {
+            const { student, year, month, day } = currentFilters;
+            const hasFilter = student || year || month || day;
+            if (!hasFilter) return { data: [...transactions], label: 'Semua Data' };
+            let label = '';
+            if (student) label += student;
+            if (year) label += (label ? ' - ' : '') + year;
+            if (month) label += (label ? ' - ' : '') + getMonthName(month);
+            if (day) label += ' - Tgl ' + day;
+            const data = transactions.filter(t => {
+                if (student && t.studentName !== student) return false;
+                if (year && getYearFromDate(t.date) !== year) return false;
+                if (month && getMonthFromDate(t.date) !== month) return false;
+                if (day && t.date.substring(8, 10) !== day) return false;
+                return true;
+            });
+            return { data, label };
+        }
+
+        /* ==================== TRANSACTIONS ==================== */
+        function addTransaction() {
+            const date = document.getElementById('transaction-date').value;
+            const studentName = document.getElementById('student-name').value.trim();
+            const studentClass = document.getElementById('student-class').value.trim();
+            const incomeRaw = document.getElementById('transaction-income').value.trim();
+            let description = document.getElementById('transaction-desc').value.trim();
+
+            if (!date) { alert('Harap pilih tanggal pembayaran!'); return; }
+            if (!studentName) { alert('Harap isi nama siswa!'); return; }
+            if (incomeRaw === '') { alert('Harap isi nominal SPP! (isi 0 jika nunggak)'); return; }
+
+            const income = parseCurrency(incomeRaw);
+            const isTunggak = income === 0;
+
+            if (!description) {
+                description = isTunggak
+                    ? `Tunggakan SPP - ${studentName}${studentClass ? ' ('+studentClass+')' : ''}`
+                    : `SPP - ${studentName}${studentClass ? ' ('+studentClass+')' : ''}`;
+            } else {
+                description = `${studentName}${studentClass ? ' ('+studentClass+')' : ''} - ${description}`;
+            }
+
+            transactions.unshift({
+                id: Date.now(),
+                date,
+                description,
+                studentName,
+                studentClass,
+                income,
+                expense: 0,
+                isTunggak,
+                timestamp: new Date().toISOString()
+            });
+
+            saveData();
+            updateBalance();
+            updateStudentSummary();
+            renderChart();
+            clearForm();
+            filterTransactions();
+            updateStudentFilterOptions();
+            updateYearOptions();
+            updateMonthOptions();
+            updateDayOptions();
+            alert(isTunggak
+                ? `Data tunggakan untuk ${studentName} berhasil dicatat (Rp 0).`
+                : 'Pembayaran SPP berhasil dicatat!');
+        }
+
+        function addTunggakan() {
+            const incomeEl = document.getElementById('transaction-income');
+            if (incomeEl) incomeEl.value = '0';
+            addTransaction();
+        }
+
+        function clearForm() {
+            document.getElementById('transaction-date').valueAsDate = new Date();
+            document.getElementById('student-name').value = '';
+            document.getElementById('student-class').value = '';
+            document.getElementById('transaction-income').value = '';
+            document.getElementById('transaction-desc').value = '';
+        }
+
+        function deleteTransaction(id) {
+            if (confirm('Apakah Anda yakin ingin menghapus data ini?')) {
+                transactions = transactions.filter(t => t.id !== id);
+                saveData();
+                updateBalance();
+                updateStudentSummary();
+                renderChart();
+                filterTransactions();
+                updateStudentFilterOptions();
+                updateYearOptions();
+                updateMonthOptions();
+                updateDayOptions();
+            }
+        }
+
+        function editTransaction(id) {
+            const t = transactions.find(x => x.id === id);
+            if (!t) return;
+            document.getElementById('transaction-date').value = t.date;
+            document.getElementById('student-name').value = t.studentName || '';
+            document.getElementById('student-class').value = t.studentClass || '';
+            document.getElementById('transaction-income').value = t.income ? t.income.toLocaleString('id-ID') : '0';
+            const ket = t.description.includes(' - ') ? t.description.split(' - ').slice(1).join(' - ') : '';
+            document.getElementById('transaction-desc').value = ket;
+            document.getElementById('transactions-page').classList.add('active');
+            document.getElementById('history-page').classList.remove('active');
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.toggle('active', tab.dataset.page === 'transactions-page');
+            });
+            currentPage = 'transactions-page';
+            transactions = transactions.filter(x => x.id !== id);
+            saveData();
+            filterTransactions();
+        }
+
+        function saveData() { StorageManager.save({ transactions, settings: appSettings }); }
+
+        /* ==================== BALANCE ==================== */
+        function updateBalance() {
+            let total = 0;
+            transactions.forEach(t => { total += t.income || 0; });
+            document.getElementById('balance-amount').textContent = formatCurrency(total);
+            document.getElementById('total-transactions').textContent = transactions.length;
+            document.getElementById('last-update').textContent = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        /* ==================== STUDENT SUMMARY ==================== */
+        function updateStudentSummary() {
+            const students = new Set();
+            transactions.forEach(t => { if (t.studentName) students.add(t.studentName); });
+            const totalSiswa = students.size;
+
+            const now = new Date();
+            const currentYear = now.getFullYear().toString();
+            const currentMonth = (now.getMonth() + 1).toString().padStart(2, '0');
+
+            const paidThisMonth = new Set();
+            const tunggakThisMonth = new Set();
+            transactions.forEach(t => {
+                if (!t.studentName) return;
+                if (getYearFromDate(t.date) === currentYear && getMonthFromDate(t.date) === currentMonth) {
+                    if ((t.income || 0) > 0) paidThisMonth.add(t.studentName);
+                    else tunggakThisMonth.add(t.studentName);
+                }
+            });
+
+            const belumBayar = new Set();
+            students.forEach(s => { if (!paidThisMonth.has(s)) belumBayar.add(s); });
+            tunggakThisMonth.forEach(s => belumBayar.add(s));
+
+            document.getElementById('stat-total-siswa').textContent = totalSiswa;
+            document.getElementById('stat-lunas').textContent = paidThisMonth.size;
+            document.getElementById('stat-tunggak').textContent = belumBayar.size;
+        }
+
+        function updateStudentFilterOptions() {
+            const sel = document.getElementById('filter-student');
+            if (!sel) return;
+            const students = new Set();
+            transactions.forEach(t => { if (t.studentName) students.add(t.studentName); });
+            const sorted = Array.from(students).sort();
+            const previousValue = sel.value;
+            sel.innerHTML = '<option value="">Semua Siswa</option>';
+            sorted.forEach(s => {
+                const o = document.createElement('option');
+                o.value = s; o.textContent = s;
+                sel.appendChild(o);
+            });
+            if (previousValue && sorted.includes(previousValue)) sel.value = previousValue;
+            else if (currentFilters.student && !sorted.includes(currentFilters.student)) currentFilters.student = '';
+
+            const datalist = document.getElementById('student-list');
+            if (datalist) {
+                datalist.innerHTML = '';
+                sorted.forEach(s => {
+                    const o = document.createElement('option');
+                    o.value = s;
+                    datalist.appendChild(o);
+                });
+            }
+        }
+
+        /* ==================== CHART ==================== */
+        function renderChart() {
+            const canvas = document.getElementById('finance-chart');
+            const placeholder = document.getElementById('chart-placeholder');
+            if (!canvas || !placeholder) return;
+
+            const hasPositive = transactions.some(t => (t.income || 0) > 0);
+            if (transactions.length === 0 || !hasPositive) {
+                if (financeChart) { financeChart.destroy(); financeChart = null; }
+                placeholder.classList.remove('hidden');
+                return;
+            }
+            placeholder.classList.add('hidden');
+
+            const monthly = {};
+            transactions.forEach(t => {
+                const k = t.date.substring(0, 7);
+                if (!monthly[k]) monthly[k] = { income: 0 };
+                monthly[k].income += t.income || 0;
+            });
+            const sorted = Object.keys(monthly).sort();
+            const labels = sorted.map(m => {
+                const [y, mo] = m.split('-');
+                return `${getMonthName(mo)} ${y}`;
+            });
+            const incomeData = sorted.map(m => monthly[m].income);
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            const gridColor = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)';
+            const textColor = isDark ? '#c4c8ce' : '#595959';
+            if (financeChart) financeChart.destroy();
+            try {
+                financeChart = new Chart(canvas.getContext('2d'), {
+                    type: 'bar',
+                    data: { labels, datasets: [{ label: 'Pemasukan SPP', data: incomeData, backgroundColor: '#27ae60', borderColor: '#1e8449', borderWidth: 1, borderRadius: 6 }] },
+                    options: {
+                        responsive: true, maintainAspectRatio: false, animation: { duration: 600 },
+                        plugins: {
+                            legend: { labels: { color: textColor, font: { family: 'Poppins' } } },
+                            tooltip: { callbacks: { label: c => (c.dataset.label || '') + ': ' + formatCurrency(c.raw) } }
+                        },
+                        scales: {
+                            x: { grid: { color: gridColor }, ticks: { color: textColor, font: { family: 'Poppins' } } },
+                            y: {
+                                beginAtZero: true, grid: { color: gridColor },
+                                ticks: { color: textColor, font: { family: 'Poppins' }, callback: v => {
+                                    if (v >= 1000000) return 'Rp' + (v/1000000).toFixed(1) + 'Jt';
+                                    if (v >= 1000) return 'Rp' + (v/1000).toFixed(0) + 'rb';
+                                    return 'Rp' + v;
+                                }}
+                            }
+                        }
+                    }
+                });
+            } catch(e) { console.error('Chart error:', e); }
+        }
+
+        /* ==================== FILTERS ==================== */
+        function updateYearOptions() {
+            const sel = document.getElementById('filter-year');
+            if (!sel) return;
+            const years = new Set();
+            transactions.forEach(t => years.add(getYearFromDate(t.date)));
+            const cy = new Date().getFullYear();
+            years.add(cy.toString());
+            years.add((cy + 1).toString());
+            const sorted = Array.from(years).sort((a,b) => b - a);
+            const previousValue = sel.value;
+            sel.innerHTML = '<option value="">Semua Tahun</option>';
+            sorted.forEach(y => {
+                const o = document.createElement('option');
+                o.value = y; o.textContent = y;
+                sel.appendChild(o);
+            });
+            if (previousValue && sorted.includes(previousValue)) sel.value = previousValue;
+            else { sel.value = cy.toString(); currentFilters.year = cy.toString(); }
+        }
+        function updateMonthOptions() {
+            const yearSel = document.getElementById('filter-year');
+            const monthSel = document.getElementById('filter-month');
+            if (!yearSel || !monthSel) return;
+            const sy = yearSel.value;
+            const months = new Set();
+            if (sy) transactions.forEach(t => { if (getYearFromDate(t.date) === sy) months.add(getMonthFromDate(t.date)); });
+            const previousValue = monthSel.value;
+            monthSel.innerHTML = '<option value="">Semua Bulan</option>';
+            for (let i = 1; i <= 12; i++) {
+                const m = i.toString().padStart(2, '0');
+                if (!sy || months.has(m)) {
+                    const o = document.createElement('option');
+                    o.value = m; o.textContent = getMonthName(m);
+                    monthSel.appendChild(o);
+                }
+            }
+            if (previousValue && Array.from(monthSel.options).some(o => o.value === previousValue)) monthSel.value = previousValue;
+            else if (sy === new Date().getFullYear().toString()) {
+                const cm = (new Date().getMonth() + 1).toString().padStart(2, '0');
+                if (Array.from(monthSel.options).some(o => o.value === cm)) { monthSel.value = cm; currentFilters.month = cm; }
+            }
+        }
+        function updateDayOptions() {
+            const yearSel = document.getElementById('filter-year');
+            const monthSel = document.getElementById('filter-month');
+            const daySel = document.getElementById('filter-day');
+            if (!yearSel || !monthSel || !daySel) return;
+            const sy = yearSel.value, sm = monthSel.value;
+            const days = new Set();
+            if (sy && sm) transactions.forEach(t => {
+                if (getYearFromDate(t.date) === sy && getMonthFromDate(t.date) === sm) days.add(t.date.substring(8, 10));
+            });
+            const previousValue = daySel.value;
+            daySel.innerHTML = '<option value="">Semua Tanggal</option>';
+            if (sy && sm) {
+                const dim = new Date(sy, sm, 0).getDate();
+                for (let i = 1; i <= dim; i++) {
+                    const d = i.toString().padStart(2, '0');
+                    if (days.has(d)) {
+                        const o = document.createElement('option');
+                        o.value = d; o.textContent = d;
+                        daySel.appendChild(o);
+                    }
+                }
+            }
+            if (previousValue && Array.from(daySel.options).some(o => o.value === previousValue)) daySel.value = previousValue;
+        }
+        function filterTransactions() {
+            const { student, year, month, day } = currentFilters;
+            filteredTransactions = transactions.filter(t => {
+                if (student && t.studentName !== student) return false;
+                if (year && getYearFromDate(t.date) !== year) return false;
+                if (month && getMonthFromDate(t.date) !== month) return false;
+                if (day && t.date.substring(8, 10) !== day) return false;
+                return true;
+            });
+            displayGroupedTransactions();
+            updateExportInfo();
+        }
+        function updateExportInfo() {
+            const infoEl = document.getElementById('export-info');
+            if (!infoEl) return;
+            const { student, year, month, day } = currentFilters;
+            if (!student && !year && !month && !day) { infoEl.classList.remove('show'); return; }
+            let label = 'Export: ';
+            if (student) label += student;
+            if (year) label += (label !== 'Export: ' ? ' · ' : '') + year;
+            if (month) label += ' · ' + getMonthName(month);
+            if (day) label += ' · Tgl ' + day;
+            infoEl.textContent = label;
+            infoEl.classList.add('show');
+        }
+        function applyFilter() {
+            currentFilters.student = document.getElementById('filter-student').value;
+            currentFilters.year = document.getElementById('filter-year').value;
+            currentFilters.month = document.getElementById('filter-month').value;
+            currentFilters.day = document.getElementById('filter-day').value;
+            filterTransactions();
+        }
+        function resetFilters() {
+            document.getElementById('filter-student').value = '';
+            document.getElementById('filter-year').value = '';
+            document.getElementById('filter-month').value = '';
+            document.getElementById('filter-day').value = '';
+            currentFilters = { student: '', year: '', month: '', day: '' };
+            filteredTransactions = [...transactions];
+            displayGroupedTransactions();
+            updateExportInfo();
+        }
+
+        /* ==================== DISPLAY ==================== */
+        function displayGroupedTransactions() {
+            const container = document.getElementById('transactions-container');
+            if (!container) return;
+            if (transactions.length === 0) {
+                container.innerHTML = `<div class="empty-state"><i class="fas fa-inbox"></i><p>Belum ada data pembayaran SPP</p><p style="font-size:.82rem;opacity:.7;">Tambahkan pembayaran baru di halaman "Catat SPP"</p></div>`;
+                return;
+            }
+            const toShow = filteredTransactions.length > 0 ? filteredTransactions : transactions;
+            if (toShow.length === 0) {
+                container.innerHTML = `<div class="empty-state"><i class="fas fa-search"></i><p>Tidak ada transaksi sesuai filter</p><p style="font-size:.82rem;opacity:.7;">Coba ubah atau reset filter Anda</p></div>`;
+                return;
+            }
+            const grouped = {};
+            toShow.forEach(t => {
+                const k = t.date.substring(0, 7);
+                if (!grouped[k]) grouped[k] = [];
+                grouped[k].push(t);
+            });
+            let html = '';
+            Object.keys(grouped).sort().reverse().forEach(monthKey => {
+                const [year, month] = monthKey.split('-');
+                const mn = getMonthName(month);
+                const mTx = grouped[monthKey];
+                let mi = 0, jumlahNunggak = 0;
+                mTx.forEach(t => { mi += t.income || 0; if ((t.income || 0) === 0) jumlahNunggak++; });
+                mTx.sort((a, b) => new Date(b.date) - new Date(a.date));
+                let rows = '';
+                mTx.forEach(t => {
+                    const isTunggak = (t.income || 0) === 0;
+                    const nominalCell = isTunggak
+                        ? `<span class="badge-tunggak"><i class="fas fa-exclamation-triangle"></i> Nunggak (Rp 0)</span>`
+                        : `<span class="income-amount">${formatCurrency(t.income)}</span>`;
+                    rows += `<tr>
+                        <td class="col-tanggal">${formatDayOnly(t.date)}</td>
+                        <td class="col-ket">${t.description}</td>
+                        <td class="col-angka">${nominalCell}</td>
+                        <td class="col-aksi"><div class="action-buttons">
+                            <button class="btn btn-secondary" onclick="editTransaction(${t.id})"><i class="fas fa-edit"></i> Edit</button>
+                            <button class="btn btn-danger" onclick="deleteTransaction(${t.id})"><i class="fas fa-trash"></i> Hapus</button>
+                        </div></td>
+                    </tr>`;
+                });
+                html += `<div class="month-group">
+                    <div class="month-header">
+                        <span><i class="fas fa-calendar-alt"></i> ${mn} ${year}</span>
+                        <div class="month-totals">
+                            <span><i class="fas fa-money-bill-wave" style="color:var(--success)"></i> Total SPP: <strong>${formatCurrency(mi)}</strong></span>
+                            <span><i class="fas fa-users"></i> ${mTx.length} data</span>
+                            ${jumlahNunggak > 0 ? `<span><i class="fas fa-exclamation-triangle" style="color:var(--danger)"></i> ${jumlahNunggak} nunggak</span>` : ''}
+                        </div>
+                    </div>
+                    <div class="transactions-table">
+                        <table>
+                            <thead><tr>
+                                <th class="col-tanggal">Tgl</th>
+                                <th class="col-ket">Siswa / Keterangan</th>
+                                <th class="col-angka">Nominal SPP</th>
+                                <th class="col-aksi">Aksi</th>
+                            </tr></thead>
+                            <tbody>${rows}</tbody>
+                        </table>
+                    </div>
+                </div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        /* ==================== DOWNLOAD FILE UNIVERSAL ==================== */
+        function downloadFile(blob, filename) {
+            try {
+                if (window.navigator && window.navigator.msSaveOrOpenBlob) {
+                    window.navigator.msSaveOrOpenBlob(blob, filename);
+                    return;
+                }
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url; link.download = filename; link.style.display = 'none'; link.rel = 'noopener';
+                document.body.appendChild(link);
+                if (navigator.userAgent.match(/iPad|iPhone|iPod/i)) {
+                    const evt = new MouseEvent('click', { bubbles: true, cancelable: true, view: window });
+                    link.dispatchEvent(evt);
+                } else link.click();
+                setTimeout(() => {
+                    try { document.body.removeChild(link); } catch(e) {}
+                    try { URL.revokeObjectURL(url); } catch(e) {}
+                }, 1000);
+            } catch(e) {
+                try {
+                    const reader = new FileReader();
+                    reader.onload = function() {
+                        const win = window.open();
+                        if (win) {
+                            win.document.write('<html><head><title>' + filename + '</title></head><body style="margin:0;padding:20px;font-family:sans-serif;"><p><b>File: ' + filename + '</b></p><p>Jika file tidak otomatis terunduh, klik tombol di bawah.</p><a href="' + reader.result + '" download="' + filename + '" style="display:inline-block;padding:12px 20px;background:#3498db;color:white;text-decoration:none;border-radius:8px;">Unduh File</a></body></html>');
+                        } else alert('Browser memblokir download. Coba buka di Chrome atau Safari.');
+                    };
+                    reader.readAsDataURL(blob);
+                } catch(err) { alert('Gagal mengunduh file. Coba browser lain (Chrome/Safari).'); }
+            }
+        }
+
+        /* ==================== EXPORT EXCEL (DETAIL) ==================== */
+        function exportToExcel() {
+            const { data, label } = getExportData();
+            if (data.length === 0) { alert('Tidak ada data untuk diexport pada filter ini!'); return; }
+            const grouped = {};
+            data.forEach(t => {
+                const k = t.date.substring(0, 7);
+                if (!grouped[k]) grouped[k] = [];
+                grouped[k].push(t);
+            });
+            const sortedMonths = Object.keys(grouped).sort().reverse();
+            const W_TGL = 90, W_KET = 550, W_ANG = 240;
+            const cell = `padding:14px 20px;border:1px solid #cfcfcf;font-family:Arial,sans-serif;font-size:11pt;vertical-align:middle;mso-number-format:"\\@";`;
+            const header = `padding:16px 20px;border:1px solid #cfcfcf;background:#3498db;color:#ffffff;font-family:Arial,sans-serif;font-size:11pt;font-weight:bold;text-align:center;vertical-align:middle;`;
+            const monthHdr = `padding:18px 20px;border:1px solid #cfcfcf;background:#2980b9;color:#ffffff;font-family:Arial,sans-serif;font-size:13pt;font-weight:bold;vertical-align:middle;letter-spacing:0.5px;`;
+            const incStyle = `padding:14px 20px;border:1px solid #cfcfcf;color:#0a7d32;font-family:Arial,sans-serif;font-size:11pt;text-align:right;vertical-align:middle;font-weight:600;mso-number-format:"\\@";`;
+            const tunggakStyle = `padding:14px 20px;border:1px solid #cfcfcf;color:#c0392b;font-family:Arial,sans-serif;font-size:11pt;text-align:right;vertical-align:middle;font-weight:600;mso-number-format:"\\@";`;
+            const totInc = `padding:16px 20px;border:1px solid #cfcfcf;background:#e6f4ea;color:#0a7d32;font-family:Arial,sans-serif;font-size:11pt;font-weight:bold;text-align:right;vertical-align:middle;mso-number-format:"\\@";`;
+            const spacer = 'height:32px;border:none;background:transparent;';
+            const infoRow = 'padding:12px 20px;background:#f8f9fa;color:#555;font-size:10.5pt;text-align:center;border:1px solid #cfcfcf;';
+            const dateCell = `padding:14px 20px;border:1px solid #cfcfcf;font-family:Arial,sans-serif;font-size:11pt;text-align:center;font-weight:bold;color:#3498db;vertical-align:middle;mso-number-format:"\\@";`;
+            const titleCell = 'padding:32px 20px;background:#3498db;color:#ffffff;font-family:Arial,sans-serif;font-size:20pt;font-weight:bold;text-align:center;border:1px solid #cfcfcf;letter-spacing:1px;';
+            const recapCell = 'padding:22px;background:#2980b9;color:#ffffff;font-size:14pt;font-weight:bold;text-align:center;border:1px solid #cfcfcf;letter-spacing:1px;';
+
+            let html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+<head><meta charset="UTF-8"><style>td { mso-number-format:"\\@"; }</style></head>
+<body>
+<table style="border-collapse:collapse;font-family:Arial,sans-serif;">
+<colgroup><col width="${W_TGL}"><col width="${W_KET}"><col width="${W_ANG}"></colgroup>
+<tr><td colspan="3" style="${titleCell}">SPPTrack &nbsp;•&nbsp; Laporan Pembayaran SPP</td></tr>
+<tr><td colspan="3" style="${infoRow}"><b>Periode: ${label}</b></td></tr>
+<tr><td colspan="3" style="${infoRow}">Diekspor: ${new Date().toLocaleString('id-ID')}</td></tr>
+<tr><td colspan="3" style="${spacer}"></td></tr>`;
+
+            let gInc = 0, gNunggak = 0;
+            sortedMonths.forEach(k => {
+                const [year, month] = k.split('-');
+                const mn = getMonthName(month);
+                const mTx = grouped[k];
+                let mi = 0, mNunggak = 0;
+                mTx.forEach(t => { mi += t.income || 0; if ((t.income || 0) === 0) mNunggak++; });
+                gInc += mi; gNunggak += mNunggak;
+
+                html += `<tr><td colspan="3" style="${monthHdr}">${mn} ${year}</td></tr>
+                <tr>
+                    <td width="${W_TGL}" style="${header} width:${W_TGL}px;">Tgl</td>
+                    <td width="${W_KET}" style="${header} width:${W_KET}px;">Siswa / Keterangan</td>
+                    <td width="${W_ANG}" style="${header} width:${W_ANG}px;">Nominal SPP</td>
+                </tr>`;
+
+                mTx.sort((a, b) => new Date(a.date) - new Date(b.date)).forEach(t => {
+                    const isTunggak = (t.income || 0) === 0;
+                    const nominal = isTunggak ? 'Nunggak (Rp 0)' : formatCurrency(t.income);
+                    const style = isTunggak ? tunggakStyle : incStyle;
+                    html += `<tr>
+                        <td width="${W_TGL}" style="${dateCell} width:${W_TGL}px;">${formatDayOnly(t.date)}</td>
+                        <td width="${W_KET}" style="${cell} width:${W_KET}px;">${t.description}</td>
+                        <td width="${W_ANG}" style="${style} width:${W_ANG}px;">${nominal}</td>
+                    </tr>`;
+                });
+
+                html += `<tr>
+                    <td colspan="2" style="${cell}"><b>Total ${mn} ${year}</b>${mNunggak > 0 ? ` — ${mNunggak} nunggak` : ''}</td>
+                    <td width="${W_ANG}" style="${totInc} width:${W_ANG}px;">${formatCurrency(mi)}</td>
+                </tr>
+                <tr><td colspan="3" style="${spacer}"></td></tr>`;
+            });
+
+            html += `<tr><td colspan="3" style="${recapCell}">REKAP ${label.toUpperCase()}</td></tr>
+            <tr><td colspan="2" style="${cell}"><b>TOTAL PEMASUKAN SPP</b></td><td colspan="2" style="${totInc}">${formatCurrency(gInc)}</td></tr>
+            <tr><td colspan="2" style="${cell}"><b>JUMLAH NUNGGAK</b></td><td colspan="2" style="${tunggakStyle}">${gNunggak} siswa/bulan</td></tr>
+            <tr><td colspan="3" style="${spacer}"></td></tr>
+            <tr><td colspan="3" style="padding:16px;text-align:center;color:#888;font-size:9.5pt;border:none;">© 2027 SPPTrack — Laporan SPP dari Abid</td></tr>
+            </table>
+</body></html>`;
+
+            const blob = new Blob(['\ufeff' + html], { type: 'application/vnd.ms-excel;charset=utf-8' });
+            downloadFile(blob, `spp-track-${label.replace(/[^\w]/g, '_')}-${new Date().toISOString().split('T')[0]}.xls`);
+        }
+
+        /* ==================== EXPORT EXCEL GRUP (REKAP BULANAN) ==================== */
+        function exportToExcelGrouped() {
+            const { data, label } = getExportData();
+            if (data.length === 0) { alert('Tidak ada data untuk diexport pada filter ini!'); return; }
+            const grouped = {};
+            data.forEach(t => {
+                const k = t.date.substring(0, 7);
+                if (!grouped[k]) grouped[k] = { income: 0, count: 0, nunggak: 0 };
+                grouped[k].income += t.income || 0;
+                grouped[k].count += 1;
+                if ((t.income || 0) === 0) grouped[k].nunggak += 1;
+            });
+            const sortedMonths = Object.keys(grouped).sort();
+            const W_BLN = 200, W_JML = 150, W_ANG = 240;
+            const titleCell = 'padding:32px 20px;background:#3498db;color:#ffffff;font-family:Arial,sans-serif;font-size:20pt;font-weight:bold;text-align:center;border:1px solid #cfcfcf;letter-spacing:1px;';
+            const infoRow = 'padding:12px 20px;background:#f8f9fa;color:#555;font-size:10.5pt;text-align:center;border:1px solid #cfcfcf;';
+            const header = 'padding:16px 20px;border:1px solid #cfcfcf;background:#3498db;color:#ffffff;font-family:Arial,sans-serif;font-size:11pt;font-weight:bold;text-align:center;vertical-align:middle;';
+            const cell = 'padding:14px 20px;border:1px solid #cfcfcf;font-family:Arial,sans-serif;font-size:11pt;vertical-align:middle;mso-number-format:"\\@";';
+            const cellC = 'padding:14px 20px;border:1px solid #cfcfcf;font-family:Arial,sans-serif;font-size:11pt;text-align:center;vertical-align:middle;font-weight:600;color:#2980b9;mso-number-format:"\\@";';
+            const incCell = 'padding:14px 20px;border:1px solid #cfcfcf;color:#0a7d32;font-family:Arial,sans-serif;font-size:11pt;text-align:right;vertical-align:middle;font-weight:600;mso-number-format:"\\@";';
+            const tunggakCell = 'padding:14px 20px;border:1px solid #cfcfcf;color:#c0392b;font-family:Arial,sans-serif;font-size:11pt;text-align:center;vertical-align:middle;font-weight:600;mso-number-format:"\\@";';
+            const recapCell = 'padding:22px;background:#2980b9;color:#ffffff;font-size:14pt;font-weight:bold;text-align:center;border:1px solid #cfcfcf;letter-spacing:1px;';
+            const spacer = 'height:32px;border:none;background:transparent;';
+            const totInc = 'padding:16px 20px;border:1px solid #cfcfcf;background:#e6f4ea;color:#0a7d32;font-family:Arial,sans-serif;font-size:11pt;font-weight:bold;text-align:right;vertical-align:middle;mso-number-format:"\\@";';
+
+            let html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+<head><meta charset="UTF-8"><style>td { mso-number-format:"\\@"; }</style></head>
+<body>
+<table style="border-collapse:collapse;font-family:Arial,sans-serif;">
+<colgroup><col width="${W_BLN}"><col width="${W_JML}"><col width="${W_ANG}"><col width="${W_ANG}"></colgroup>
+<tr><td colspan="4" style="${titleCell}">SPPTrack &nbsp;•&nbsp; Rekap SPP Bulanan</td></tr>
+<tr><td colspan="4" style="${infoRow}"><b>Periode: ${label}</b></td></tr>
+<tr><td colspan="4" style="${infoRow}">Diekspor: ${new Date().toLocaleString('id-ID')}</td></tr>
+<tr><td colspan="4" style="${spacer}"></td></tr>
+<tr>
+    <td width="${W_BLN}" style="${header} width:${W_BLN}px;">Bulan</td>
+    <td width="${W_JML}" style="${header} width:${W_JML}px;">Jumlah Data</td>
+    <td width="${W_ANG}" style="${header} width:${W_ANG}px;">Nunggak</td>
+    <td width="${W_ANG}" style="${header} width:${W_ANG}px;">Total Pemasukan SPP</td>
+</tr>`;
+
+            let gInc = 0, gCount = 0, gNunggak = 0;
+            sortedMonths.forEach(k => {
+                const [year, month] = k.split('-');
+                const mn = getMonthName(month);
+                const g = grouped[k];
+                gInc += g.income; gCount += g.count; gNunggak += g.nunggak;
+                html += `<tr>
+                    <td width="${W_BLN}" style="${cellC} width:${W_BLN}px;">${mn} ${year}</td>
+                    <td width="${W_JML}" style="${cell} width:${W_JML}px;text-align:center;">${g.count}</td>
+                    <td width="${W_ANG}" style="${tunggakCell} width:${W_ANG}px;">${g.nunggak}</td>
+                    <td width="${W_ANG}" style="${incCell} width:${W_ANG}px;">${formatCurrency(g.income)}</td>
+                </tr>`;
+            });
+
+            html += `<tr><td colspan="4" style="${spacer}"></td></tr>
+            <tr><td colspan="4" style="${recapCell}">REKAP KESELURUHAN ${label.toUpperCase()}</td></tr>
+            <tr><td colspan="3" style="${cell}"><b>Total Data</b></td><td style="${cell} text-align:center;font-weight:600;">${gCount} data</td></tr>
+            <tr><td colspan="3" style="${cell}"><b>Total Nunggak</b></td><td style="${tunggakCell}">${gNunggak} data</td></tr>
+            <tr><td colspan="3" style="${cell}"><b>TOTAL PEMASUKAN SPP</b></td><td style="${totInc}">${formatCurrency(gInc)}</td></tr>
+            <tr><td colspan="4" style="${spacer}"></td></tr>
+            <tr><td colspan="4" style="padding:16px;text-align:center;color:#888;font-size:9.5pt;border:none;">© 2027 SPPTrack — Laporan SPP dari Abid</td></tr>
+            </table>
+</body></html>`;
+
+            const blob = new Blob(['\ufeff' + html], { type: 'application/vnd.ms-excel;charset=utf-8' });
+            downloadFile(blob, `spp-track-rekap-${label.replace(/[^\w]/g, '_')}-${new Date().toISOString().split('T')[0]}.xls`);
+        }
+
+        /* ==================== NAVIGATION ==================== */
+        function setupNavigationTabs() {
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    const pageId = tab.dataset.page;
+                    document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active'));
+                    document.getElementById(pageId).classList.add('active');
+                    currentPage = pageId;
+                    if (pageId === 'history-page') {
+                        updateStudentFilterOptions();
+                        displayGroupedTransactions();
+                        updateExportInfo();
+                    }
+                    if (pageId === 'transactions-page') {
+                        requestAnimationFrame(() => setTimeout(renderChart, 50));
+                    }
+                });
+            });
+        }
+
+        /* ==================== LOGOUT ==================== */
+        function logout() {
+            if (confirm('Apakah Anda yakin ingin keluar?')) {
+                localStorage.removeItem('sppTrackLoggedIn');
+                showLoginScreen();
+                document.getElementById('password-input').value = '';
+            }
+        }
+    </script>
+</body>
+</html>
